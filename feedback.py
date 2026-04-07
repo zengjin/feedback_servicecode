@@ -71,8 +71,15 @@ def mark_and_update_excel_errors(file_path, output_path, error_json, pk_columns)
 
                 # --- 装飾：背景色とコメントの追加 ---
                 cell.fill = red_fill
-                comment_text = f"【判定理由】: {reason}\n【修正アドバイス】: {suggestion}"
-                cell.comment = Comment(comment_text, author="AI監査システム")
+                comment_text = f"【判定理由】: {reason}\n\n【修正アドバイス】: {suggestion}"
+
+                # cell.comment = Comment(comment_text, author="AI監査システム")
+                # --- 修正後：サイズ指定付き ---
+                comment_obj = Comment(comment_text, author="AI監査システム")
+                comment_obj.width = 400   # テキスト量に合わせて調整
+                comment_obj.height = 200  # テキスト量に合わせて調整
+                cell.comment = comment_obj
+
             else:
                 print(f"警告: 行({current_pk_values}) または 列({target_col}) が見つかりませんでした。")
 
